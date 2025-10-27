@@ -39,5 +39,31 @@ function calculateTotalCost (price, quantity, taxRate) {
 
 } 
 
-console.log(calculateTotalCost(10, 2, 0.07))
+// console.log(calculateTotalCost(10, 2, 0.07))
 
+
+// Task 3: Functions with Conditional Logic
+
+// Write a function called checkEligibility that takes two parameters: age and isEmployed. The function should check if a person is eligible for a program based on the following rules:
+
+// If the person is over 18 and employed, they are eligible.
+
+// If the person is over 18 but unemployed, they are conditionally eligible.
+
+// If the person is 18 or younger, they are not eligible.
+
+// Return an appropriate string message for each scenario
+
+
+function checkEligibility(age, isEmployed) {
+    if (age > 18 && isEmployed === "employed") {
+        return "You are eligible"
+    } else if (age > 18 && isEmployed === "unemployed") {
+        return "You are conditionally eligible"
+    } else if (age <= 18) {
+        return "Sorry, You are NOT eligible" 
+    } 
+
+}  
+
+console.log(checkEligibility(19, "employed"))
