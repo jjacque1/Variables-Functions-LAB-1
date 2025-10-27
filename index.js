@@ -66,4 +66,30 @@ function checkEligibility(age, isEmployed) {
 
 }  
 
-console.log(checkEligibility(19, "employed"))
+// console.log(checkEligibility(19, "employed"))
+
+
+
+// Task 4: Refactoring for Reusability
+
+// Refactor the calculateTotalCost function from Task 2 to include an optional discount parameter. If the discount is provided, the function should subtract the discount from the total cost before applying tax.
+
+// If no discount is provided, calculate the total cost as before.
+
+
+function calculateTotalCost (price, quantity, discount, taxRate) {
+
+
+   let totalCost = (price - discount) * (quantity) * (1 + taxRate);
+
+    if (isNaN(price) || isNaN(quantity) || isNaN(taxRate) || isNaN(discount)) {
+        return "Invalid input"
+    } 
+
+    
+
+    return totalCost.toFixed(2);
+
+} 
+
+console.log(calculateTotalCost(100, 1, 0, 0.07));
