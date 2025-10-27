@@ -27,16 +27,17 @@ function formatFullName(firstName, lastName) {
 
 function calculateTotalCost (price, quantity, taxRate) {
 
-    let totalCost = (price * quantity) * (1 + taxRate);
+   
 
     if (isNaN(price) || isNaN(quantity) || isNaN(taxRate)) {
         return "Invalid input"
-    } else {
-        return totalCost;
-    }
-   
+    } 
+
+    let totalCost = (price * quantity) * (1 + taxRate);
+
+    return totalCost;
 
 } 
 
-console.log(calculateTotalCost(10, 2, 0.07))
+console.log(calculateTotalCost("f", 2, 0.07))
 
