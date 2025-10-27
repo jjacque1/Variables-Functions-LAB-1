@@ -26,7 +26,17 @@ function formatFullName(firstName, lastName) {
 // Ensure that price, quantity, and taxRate are all valid numbers. If any are invalid, return a string: “Invalid input.”
 
 function calculateTotalCost (price, quantity, taxRate) {
-    
-   let totalCost = (price * quantity) * (1 + taxRate);
+
+    let totalCost = (price * quantity) * (1 + taxRate);
+
+    if (isNaN(price) || isNaN(quantity) || isNaN(taxRate)) {
+        return "Invalid input"
+    } else {
+        return totalCost;
+    }
    
-}
+
+} 
+
+console.log(calculateTotalCost(10, 2, 0.07))
+
