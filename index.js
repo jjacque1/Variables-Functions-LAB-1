@@ -14,8 +14,17 @@ function formatFullName(firstName, lastName) {
   }
 }
 
-// console.log(formatFullName("jackson", "jacque"));
+// console.log(formatFullName("Jackson", "Jacque"));
 
+//Using ternary operator
+
+function formatFullName(firstName, lastName) {
+  return firstName === "" || lastName === ""
+    ? "invalid name input"
+    : `${lastName}, ${firstName}`;
+}
+
+// console.log(formatFullName("Jackson", "Jacque"));
 
 // Task 2: Mathematical Operations with Multiple Parameters
 
@@ -25,22 +34,17 @@ function formatFullName(firstName, lastName) {
 
 // Ensure that price, quantity, and taxRate are all valid numbers. If any are invalid, return a string: “Invalid input.”
 
-function calculateTotalCost (price, quantity, taxRate) {
+function calculateTotalCost(price, quantity, taxRate) {
+  let totalCost = price * quantity * (1 + taxRate);
 
-   let totalCost = (price * quantity) * (1 + taxRate);
+  if (isNaN(price) || isNaN(quantity) || isNaN(taxRate)) {
+    return "Invalid input";
+  }
 
-    if (isNaN(price) || isNaN(quantity) || isNaN(taxRate)) {
-        return "Invalid input"
-    } 
-
-    
-
-    return totalCost.toFixed(2);
-
-} 
+  return totalCost.toFixed(2);
+}
 
 // console.log(calculateTotalCost(10, 2, 0.07))
-
 
 // Task 3: Functions with Conditional Logic
 
@@ -54,21 +58,17 @@ function calculateTotalCost (price, quantity, taxRate) {
 
 // Return an appropriate string message for each scenario
 
-
 function checkEligibility(age, isEmployed) {
-    if (age > 18 && isEmployed === "employed") {
-        return "You are eligible"
-    } else if (age > 18 && isEmployed === "unemployed") {
-        return "You are conditionally eligible"
-    } else if (age <= 18) {
-        return "Sorry, You are NOT eligible" 
-    } 
-
-}  
+  if (age > 18 && isEmployed === "employed") {
+    return "You are eligible";
+  } else if (age > 18 && isEmployed === "unemployed") {
+    return "You are conditionally eligible";
+  } else if (age <= 18) {
+    return "Sorry, You are NOT eligible";
+  }
+}
 
 // console.log(checkEligibility(19, "employed"))
-
-
 
 // Task 4: Refactoring for Reusability
 
@@ -76,20 +76,14 @@ function checkEligibility(age, isEmployed) {
 
 // If no discount is provided, calculate the total cost as before.
 
+function calculateTotalCost(price, quantity, discount, taxRate) {
+  let totalCost = (price - discount) * quantity * (1 + taxRate);
 
-function calculateTotalCost (price, quantity, discount, taxRate) {
+  if (isNaN(price) || isNaN(quantity) || isNaN(taxRate) || isNaN(discount)) {
+    return "Invalid input";
+  }
 
+  return totalCost.toFixed(2);
+}
 
-   let totalCost = (price - discount) * (quantity) * (1 + taxRate);
-
-    if (isNaN(price) || isNaN(quantity) || isNaN(taxRate) || isNaN(discount)) {
-        return "Invalid input"
-    } 
-
-    
-
-    return totalCost.toFixed(2);
-
-} 
-
-console.log(calculateTotalCost(100, 1, 0, 0.07));
+// console.log(calculateTotalCost(100, 1, 0, 0.07));
