@@ -79,11 +79,11 @@ function checkEligibility(age, isEmployed) {
 function calculateTotalCost(price, quantity, discount, taxRate) {
   let totalCost = (price - discount) * quantity * (1 + taxRate);
 
-  if (isNaN(price) || isNaN(quantity) || isNaN(taxRate) || isNaN(discount)) {
+  if (isNaN(price) || isNaN(quantity)  || isNaN(taxRate) || isNaN(discount)) {
     return "Invalid input";
   }
 
   return totalCost.toFixed(2);
 }
 
-// console.log(calculateTotalCost(100, 1, 0, 0.07));
+console.log(calculateTotalCost(200,  1, 100, 0.07));
